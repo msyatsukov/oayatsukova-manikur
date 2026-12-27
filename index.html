@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маникюр, брови — студия Ольги </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=New+Century+Schoolbook:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Lombardia:wght@400;700&display=swap" rel="stylesheet">
+<style>
+ :root{
+ --bg-page:#f2f7f5;
+ --bg-card:#ffffff;
+ --accent:#5ec2b0;
+ --accent-soft:#d8efe9;
+ --ink:#1f3b34;
+ --ink-soft:#5b7a72;
+ --btn:#1e4d3a;
+ --btn-text:#f2f7f5;
+ --bloom:#9fe6d6;
+ }
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{
+ font-family:'Inter',system-ui,-apple-system,sans-serif;
+ background-color:var(--bg-page);
+ color:var(--ink);
+ line-height:1.55;
+ -webkit-font-smoothing:antialiased;
+ }
+ .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+ .manrope{font-family:'Manrope',sans-serif}
+ /* ---------- Шапка ---------- */
+ header{position:sticky;top:0;z-index:20;background-color:rgba(242,247,245,.88);backdrop-filter:blur(6px)}
+ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+ .logo{font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink)}
+ .nav-links{display:flex;gap:8px;align-items:center}
+ .nav-links .btn{padding:9px 18px;font-size:14px;box-shadow:none}
+ .nav-links .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,77,58,.4)}
+ /* ---------- Кнопки: приподнятие + бегущий блик ---------- */
+ .btn{
+ display:inline-block;padding:13px 30px;border-radius:12px;
+ background-color:var(--btn);color:var(--btn-text);
+ font-family:'Century Gothic','New Century Schoolbook','Century Schoolbook',Century,serif;
+ font-weight:600;letter-spacing:.02em;text-decoration:none;
+ text-align:center;cursor:pointer;border:0;
+ position:relative;overflow:hidden;
+ transform:translateY(0);
+ transition:transform .25s ease,box-shadow .25s ease;
+ box-shadow:0 6px 18px rgba(30,77,58,.35);
+ }
+ .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,77,58,.45)}
+ .btn::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 40%,var(--bloom) 50%,transparent 60%);
+ background-size:200% 200%;opacity:0;transition:opacity .2s ease;animation:none;
+ }
+ .btn:hover::after{opacity:.55;animation:sweep .7s linear}
+ .btn:active{transform:translateY(-1px)}
+ /* Кнопки «Галерея» и «Запись» в шапке и hero: один шрифт Century, жирный */
+ header .btn,header .btn-tag,#hero .btn,#hero .btn-tag{
+ font-family:'Century Gothic','New Century Schoolbook','Century Schoolbook',Century,serif;
+ font-weight:700;
+ }
+ #hero .btn,#hero .btn-tag{font-size:16px}
+ #hero .btn-tag{font-size:14px;padding:9px 18px;box-shadow:none}
+ header .btn,header .btn-tag{font-size:14px}
+ @keyframes sweep{from{background-position:0% 50%}to{background-position:200% 50%}}
+ .btn-tag{font-family:'Century Gothic','New Century Schoolbook','Century Schoolbook',Century,serif;padding:9px 16px;font-weight:500;font-size:14px;box-shadow:none}
+ .btn-tag:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,77,58,.35)}
+ .btn-wide{width:100%;display:block}
+ /* ---------- Hero ---------- */
+ #hero{padding:72px 0 64px;background:linear-gradient(160deg,var(--bg-page),var(--accent-soft))}
+ .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+ .hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.12;margin-bottom:16px}
+ .hero h1 span{color:var(--accent)}
+ .hero p.lead{font-size:clamp(15px,1.8vw,18px);color:var(--ink-soft);margin-bottom:28px;max-width:440px}
+ .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+ .hero-art{
+ position:relative;aspect-ratio:1/1;border-radius:26px;overflow:hidden;
+ background-color:var(--accent-soft);
+ box-shadow:0 24px 54px rgba(30,77,58,.35);
+ }
+ .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .hero-art{perspective:1200px;transform-style:preserve-3d}
+ .hero-flip{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1);}
+ .hero-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;overflow:hidden}
+ .hero-face-front,.hero-face-back{display:flex;align-items:center;justify-content:center;transition:opacity .3s ease}
+ .hero-face-front img{width:100%;height:100%;object-fit:cover;display:block}
+ .hero-face-front{animation:swap-front 4s infinite}
+ .hero-face-back{background:url("nogty1.png") center/cover no-repeat;opacity:0;animation:swap-back 4s infinite}
+ @keyframes swap-front{0%,49%{opacity:1}50%,100%{opacity:0}}
+ @keyframes swap-back{0%,49%{opacity:0}50%,100%{opacity:1}}
+ .hero-art{}
+}
+.hero-face-back{opacity:0}}
+ .font-lombardia{font-family:'Lombardia','Lombardo','Brush Script MT',cursive;font-style:normal;font-weight:700}
+ .badge{
+ display:inline-flex;align-items:center;gap:8px;padding:8px 14px;
+ border-radius:999px;background-color:var(--bg-card);
+ border:1px solid var(--accent-soft);font-size:14px;color:var(--ink-soft);margin-bottom:22px;
+ }
+ /* ---------- Секции ---------- */
+ section{padding:64px 0}
+ .sec-head{max-width:640px;margin-bottom:40px}
+ .sec-head h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:10px}
+ .sec-head p{color:var(--ink-soft);font-size:16px}
+ .alt{background-color:var(--accent-soft)}
+ /* ---------- Услуги ---------- */
+ .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ .card{
+ background-color:var(--bg-card);border-radius:16px;padding:24px;
+ border:1px solid var(--accent-soft);transition:transform .2s ease,border-color .2s ease;
+ }
+ .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+ .card h3{font-size:16px;margin-bottom:8px}
+ .card .meta{color:var(--ink-soft);font-size:14px;margin-bottom:14px}
+ .card .price{font-weight:600;font-size:17px;color:var(--ink)}
+ .card .price span{color:var(--accent);font-weight:500}
+ /* ---------- Галерея ---------- */
+ .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+ .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ .tile{
+ aspect-ratio:1/1;border-radius:18px;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-size:44px;color:#fff;position:relative;
+ background:linear-gradient(155deg,var(--accent),var(--btn));
+ box-shadow:0 10px 24px rgba(30,77,58,.28);
+ }
+ .tile span{z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+ .tile small{position:absolute;bottom:10px;left:12px;font-size:12px;color:rgba(242,247,245,.92);letter-spacing:.03em}
+ .gallery-grid .tile:first-child small{color:#1e3a2e;font-weight:700}
+ .gallery-grid .tile:nth-child(2) small,.gallery-grid .tile:nth-child(5) small,.gallery-grid .tile:nth-child(6) small,.gallery-grid .tile:nth-child(8) small,.gallery-grid .tile:nth-child(9) small{color:#1e3a2e;font-weight:700}
+ .tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .tile:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(30,77,58,.4)}
+ .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+ /* ---------- Запись ---------- */
+ #booking{background-color:var(--bg-card)}
+ .booking-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+ .form-note{color:var(--ink-soft);font-size:14px;margin-bottom:22px}
+ label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:14px 0 6px}
+ input,select,textarea{
+ width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--accent-soft);
+ background-color:var(--bg-page);color:var(--ink);font-size:15px;font-family:inherit;
+ transition:border-color .2s ease,box-shadow .2s ease;
+ }
+ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,194,176,.3)}
+ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,194,176,.3)}
+ .agree{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:13px;color:var(--ink-soft)}
+ .agree input{flex:0 0 auto;margin-top:4px;width:16px;height:16px}
+ .hint{font-size:12px;color:var(--ink-soft);margin-top:10px}
+ /* ---------- Контакты ---------- */
+ .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+ .contact-list{display:grid;gap:16px}
+ .contact{
+ background-color:var(--bg-card);border:1px solid var(--accent-soft);
+ border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;
+ }
+ .contact .ico{font-size:26px;flex:0 0 auto}
+ .contact b{display:block;font-size:15px;margin-bottom:3px}
+ .contact span{font-size:14px;color:var(--ink-soft)}
+ .hours b{color:var(--accent)}
+ .map-box{
+ aspect-ratio:1/1;border-radius:18px;background-color:var(--accent-soft);
+ display:flex;align-items:center;justify-content:center;color:var(--ink-soft);
+ font-size:14px;border:1px dashed var(--accent);
+ }
+ .map-box iframe{width:100%;height:100%;display:block;border:0}
+ footer{padding:34px 0;border-top:1px solid var(--accent-soft);text-align:center;font-size:14px;color:var(--ink-soft)}
+ /* ---------- Адаптив ---------- */
+ @media (max-width:860px){
+ .hero-grid,.booking-grid,.contacts-grid{grid-template-columns:1fr}
+ .services{grid-template-columns:1fr 1fr}
+ .gallery-grid{grid-template-columns:1fr 1fr}
+ }
+ @media (max-width:520px){
+ .services,.gallery-grid{grid-template-columns:1fr}
+ nav{flex-direction:column;height:auto;padding:12px 0;gap:12px}
+ .hero-actions .btn-wide{width:100%}
+ }
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+ <nav>
+ <div class="logo manrope">Мастер Ольга - маникюр, брови</div>
+ <div class="nav-links">
+ <a href="#gallery" class="btn btn-tag">Галерея</a>
+ <a href="#booking" class="btn">Запись</a>
+ </div>
+ </nav>
+ </div>
+</header>
+<section id="hero">
+ <div class="wrap">
+ <div class="hero-grid">
+ <div>
+ <span class="badge">🕒 Открыто · пн–сб 9:00–18:00</span>
+ <h1 class="manrope">Профессиональный маникюр который держится долго</h1>
+ <p class="lead">Аккуратный маникюр, укрепление и покрытие гель-лаком в парикмахерской <span class="font-lombardia">«Чародейка»</span>, р-н Б.Исады. Стерильно, без спешки, по записи.</p>
+ <div class="hero-actions">
+ <a href="#booking" class="btn btn-booking">Запись</a>
+ </div>
+ </div>
+ <div class="hero-art"><div class="hero-flip"><div class="hero-face hero-face-front"><img src="nogty.png" alt="Маникюр — работа мастера Ольги" class="hero-img"></div><div class="hero-face hero-face-back" role="img" aria-label="Маникюр — работа мастера Ольги, второе фото"></div></div></div>
+ </div>
+ </div>
+</section>
+<section id="services">
+ <div class="wrap">
+ <div class="sec-head">
+ <h2 class="manrope">Услуги и цены</h2>
+ <p>Длительность указана с запасом — чтобы покрытие легло ровно, а не «на бегу».</p>
+ </div>
+ <div class="services">
+ <div class="card"><h3>Маникюр + покрытие</h3><div class="meta">аппаратный маникюр · гель-лак · 1 ч 40 мин</div><div class="price">1 600 ₽ <span>· однотон</span></div></div>
+ <div class="card"><h3>Укрепление базой</h3><div class="meta">тонкие слоящиеся ногти · 1 ч 50 мин</div><div class="price">1 000 ₽ <span>· с покрытием</span></div></div>
+ <div class="card"><h3>Шеллак</h3><div class="meta">гель, длина на выбор · 2 ч 30 мин</div><div class="price">1 600 ₽ <span>· от</span></div></div>
+ <div class="card"><h3>Снятие + уход</h3><div class="meta">безопасное снятие · масло · 40 мин</div><div class="price">900 ₽ <span>· без покрытия</span></div></div>
+ <div class="card"><h3>Дизайн</h3><div class="meta">френч, втирка, роспись · от 20 мин</div><div class="price">от 400 ₽ <span>· к услуге</span></div></div>
+ <div class="card"><h3>Бровки</h3><div class="meta">дизайн бровей - 40 мин</div><div class="price">600 ₽ <span>· однотон</span></div></div>
+ </div>
+ <div style="margin-top:34px;text-align:center"><a href="#booking" class="btn">Запись на услугу</a></div>
+ </div>
+</section>
+<section id="gallery" class="alt">
+ <div class="wrap">
+ <div class="sec-head">
+ <h2 class="manrope">Галерея</h2>
+ <p>Работы — однотон, дизайн, наращивание.</p>
+ </div>
+<div class="gallery-grid">
+ <div class="tile"><img src="nogty5.png" alt="Пудровый однотон" class="tile-img"><small>Пудровый однотон</small></div>
+ <div class="tile"><img src="nogty2.png" alt="Классический красный" class="tile-img"><small>Классический красный</small></div>
+ <div class="tile"><img src="nogty21.png" alt="Загадочный Коралл" class="tile-img"><small>Загадочный Коралл</small></div>
+ <div class="tile"><img src="nogty3.png" alt="Зелёный градиент" class="tile-img"><small>Зелёный градиент</small></div>
+ <div class="tile"><img src="nogty6.png" alt="Минимализм, тонкие линии" class="tile-img"><small>Минимализм, тонкие линии</small></div>
+ <div class="tile"><img src="nogty7.png" alt="Шеллак" class="tile-img"><small>Шеллак</small></div>
+ <div class="tile"><img src="nogty71.png" alt="Тёплый беж с шиммером" class="tile-img"><small>Тёплый беж с шиммером</small></div>
+ <div class="tile"><img src="nogty8.png" alt="Дизайн «кошачий глаз»" class="tile-img"><small>Дизайн «кошачий глаз»</small></div>
+ <div class="tile"><img src="nogty9.png" alt="Стразы" class="tile-img"><small>Стразы</small></div>
+</div>
+
+ </div>
+</section>
+<section id="booking">
+ <div class="wrap">
+ <div class="booking-grid">
+ <div>
+ <div class="sec-head">
+ <h2 class="manrope">Запись</h2>
+ <p>Заявка уходит в мессенджер мастера. Подтверждение приходит в WhatsApp в течение часа.</p>
+ </div>
+ <form action="https://formsubmit.co/your@email.ru" method="POST">
+ <label for="name">Имя</label>
+ <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+ <label for="phone">Телефон</label>
+ <input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00" required>
+ <label for="service">Услуга</label>
+ <select id="service" name="service" required>
+ <option value="">Выберите услугу</option>
+ <option value="manicure">Маникюр + покрытие — 1 600 ₽</option>
+ <option value="strengthening">Укрепление базой — 1 000 ₽</option>
+ <option value="extensions">Шеллак — 1 600 ₽</option>
+ <option value="removal">Снятие + уход — 900 ₽</option>
+ <option value="pedicure">Бровки — 600 ₽</option>
+ </select>
+ <label for="date">Желаемая дата</label>
+ <input id="date" name="date" type="date" required>
+ <label for="time">Время</label>
+ <input id="time" name="time" type="time" required>
+ <label for="comment">Комментарий (необязательно)</label>
+ <input id="comment" name="comment" type="text" placeholder="Дизайн, аллергия на материалы, пожелания">
+ <div class="agree">
+ <input id="agree" type="checkbox" required>
+ <label for="agree" style="margin:0">Согласна на обработку персональных данных и получение ответа в мессенджере.</label>
+ </div>
+ <a href="#booking" class="btn btn-wide btn-booking" style="margin-top:24px" onclick="document.querySelector('#booking form').requestSubmit();return false">Отправить заявку</a>
+ <p class="hint">Форма отправится на почту из <code>action</code> — впишите свой адрес. Для работы без сторонних сервисов замените <code>action</code> на ссылку своего обработчика или Telegram-бота.</p>
+ </form>
+ </div>
+ <div>
+ <div class="contact-list">
+ <div class="contact"><div class="ico">📍</div><div><b>Парикмахерская «Чародейка»</b><span>г. Астрахань, ул. Ногина, 1/98литА</span></div></div>
+ <div class="contact"><div class="ico">🕒</div><div class="hours"><b>Часы работы</b><span>Пн–сб 9:00–18:00 · вс — 9:00-14:00</span></div></div>
+ <div class="contact"><div class="ico">💬</div><div><b>Написать напрямую</b><span>MAX / WhatsApp / Telegram — отвечаю с 9 до 21</span></div></div>
+ <div class="contact"><div class="ico">📞</div><div><b>Звонок</b><span>+7 999 601-10-57 — без записи не принимаю</span></div></div>
+ </div>
+ <a href="https://max.ru/:share?text=Новая%20заявка" class="btn" style="margin-top:20px">Написать в МАХ</a>
+<small class="note" style="display:block;text-align:left">Отправить новое сообщение в МАХ после создания его в Приложении или в Браузере</small>
+ 
+ 
+<div class="map-box" style="margin-top:0">
+ <div style="position:relative;overflow:hidden;width:100%;height:100%">
+ <a href="https://yandex.ru/maps/37/astrahan/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Астрахань</a>
+ <a href="https://yandex.ru/maps/37/astrahan/?ll=48.054342%2C46.347128&utm_medium=mapframe&utm_source=maps&z=16.57" style="color:#eee;font-size:12px;position:absolute;top:14px;">Астрахань — Яндекс Карты</a>
+ <iframe src="https://yandex.ru/map-widget/v1/?ll=48.054342%2C46.347128&z=16.57&pt=48.054342,46.347128,pm2rdl" width="100%" height="100%" frameborder="0" allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Яндекс Карты — Астрахань, район Б.Исады, ул. Ногина 1/98 — красный маркер (парикмахерская Чародейка)" style="position:relative;display:block;"></iframe>
+ </div>
+</div>
+ </div>
+ </div>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+ <p>© 2026 · Ольга · студия маникюра и бровей · Запись по предварительному звонку</p>
+ </div>
+</footer>
+
+<script>
+  function fieldVal(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+  document.getElementById("service-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var svcSel = document.getElementById("service");
+    var svc = (svcSel && svcSel.options[svcSel.selectedIndex]) ? svcSel.options[svcSel.selectedIndex].text : "";
+    var name = fieldVal("name"), phone = fieldVal("phone"), date = fieldVal("date"), time = fieldVal("time"), comment = fieldVal("comment");
+    var lines = ["Новая заявка", "Имя: " + name, "Телефон: " + phone, "Услуга: " + svc, "Желаемая дата: " + date, "Время: " + time];
+    if (comment) { lines.push("Комментарий: " + comment); }
+    var url = "sms:89275555544?body=" + encodeURIComponent(lines.join("
+"));
+    var win = window.open(url, "_blank");
+    if (!win || win.closed) { location.href = url; }
+  });
+</script>
+</body>
+</html>
